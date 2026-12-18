@@ -1,11 +1,11 @@
 # Family Hub add-on repository
 
-Home Assistant add-on repository for [Family Hub](https://gitlab.com/chr02ha/family-hub), a family dashboard for a wall
+Home Assistant add-on repository for [Family Hub](https://github.com/chr02ha/family-hub), a family dashboard for a wall
 touchscreen.
 
 ## Install
 
-1. Settings → Add-ons → Add-on Store → ⋮ → **Repositories**, add `https://gitlab.com/chr02ha/family-hub-addon`.
+1. Settings → Add-ons → Add-on Store → ⋮ → **Repositories**, add `https://github.com/chr02ha/family-hub-addon`.
 2. Install **Family Hub** (the image is built on your device from the matching release of the application; this takes a
    few minutes on a Raspberry Pi).
 3. Start it, open **Family Hub** from the sidebar and create the parent PIN.

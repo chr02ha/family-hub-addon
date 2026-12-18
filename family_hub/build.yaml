@@ -1,5 +1,5 @@
 # The image is built on your device from the Family Hub source at the tag matching the add-on version.
 args:
-  FAMILY_HUB_REPO: https://gitlab.com/chr02ha/family-hub.git
+  FAMILY_HUB_REPO: https://github.com/chr02ha/family-hub.git
   # SECURITY: optional pin. When set, the build fails unless the tag points at exactly this commit.
   FAMILY_HUB_COMMIT: ""
