@@ -4,7 +4,7 @@
 # Stage 0: fetch the source at the release tag (git only lives in this stage).
 FROM node:22-bookworm-slim AS src
 ARG BUILD_VERSION=0.1.0
-ARG FAMILY_HUB_REPO=https://gitlab.com/chr02ha/family-hub.git
+ARG FAMILY_HUB_REPO=https://github.com/chr02ha/family-hub.git
 ARG FAMILY_HUB_COMMIT=""
 RUN apt-get update \
  && apt-get install -y --no-install-recommends git ca-certificates \
