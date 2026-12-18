@@ -1,0 +1,39 @@
+name: Family Hub
+version: "0.1.0"
+slug: family_hub
+description: Family dashboard for a wall touchscreen - chores, calendar, notes, smart home, cameras, photo frame
+url: https://gitlab.com/chr02ha/family-hub
+arch:
+  - aarch64
+  - amd64
+init: false
+startup: application
+boot: auto
+# Ingress: the panel in the Home Assistant sidebar (phone / PC). Only HA admins see it.
+ingress: true
+ingress_port: 8099
+ingress_stream: true
+panel_icon: mdi:home-heart
+panel_title: Family Hub
+panel_admin: true
+# Direct port for the wall screen (kiosk Chromium opens http://localhost:8100). Remove the mapping to disable it.
+ports:
+  8099/tcp: 8100
+ports_description:
+  8099/tcp: Wall screen (direct access; admin actions need the parent PIN)
+watchdog: http://[HOST]:[PORT:8099]/api/health
+homeassistant_api: true
+map:
+  - type: media
+    read_only: true
+services:
+  - mqtt:want
+# SQLite lives in /data; stopping the add-on during a backup avoids copying a WAL file mid-write.
+backup: cold
+options:
+  log_level: info
+  allowed_hosts: []
+schema:
+  log_level: list(debug|info|warn|error)
+  allowed_hosts:
+    - str

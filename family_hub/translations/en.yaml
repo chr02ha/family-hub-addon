@@ -1,0 +1,11 @@
+configuration:
+  log_level:
+    name: Log level
+    description: How much the add-on writes to its log.
+  allowed_hosts:
+    name: Allowed host names
+    description: >-
+      Extra host names allowed on the wall-screen port (DNS-rebinding guard). IP addresses, localhost, single-word
+      names, *.local and *.home.arpa work without this. Host name only, no port.
+network:
+  8099/tcp: Wall screen (direct access; admin actions need the parent PIN)
