@@ -1,15 +1,15 @@
-# Builds Family Hub from its source repository at the tag `v<add-on version>`.
+# Builds Family Hub from the source tag matching the add-on version.
 # The Supervisor passes BUILD_VERSION (the add-on version) and the args from build.yaml.
 
 # Stage 0: fetch the source at the release tag (git only lives in this stage).
 FROM node:22-bookworm-slim AS src
-ARG BUILD_VERSION=0.1.0
+ARG BUILD_VERSION
 ARG FAMILY_HUB_REPO=https://github.com/chr02ha/family-hub.git
 ARG FAMILY_HUB_COMMIT=""
 RUN apt-get update \
  && apt-get install -y --no-install-recommends git ca-certificates \
  && rm -rf /var/lib/apt/lists/*
-# SECURITY: a fixed tag, optionally verified against a pinned commit (build.yaml).
+# SECURITY: build the exact release tag, optionally verified against a pinned commit (build.yaml).
 RUN git clone --depth 1 --branch "v${BUILD_VERSION}" "${FAMILY_HUB_REPO}" /src \
  && if [ -n "${FAMILY_HUB_COMMIT}" ]; then \
       test "$(git -C /src rev-parse HEAD)" = "${FAMILY_HUB_COMMIT}" || { echo "commit mismatch" >&2; exit 1; }; \
@@ -33,7 +33,7 @@ RUN npm ci --omit=dev --ignore-scripts --no-audit --no-fund
 
 # Stage 3: runtime (Node built-ins otherwise).
 FROM node:22-bookworm-slim
-ARG BUILD_VERSION=0.1.0
+ARG BUILD_VERSION
 LABEL io.hass.version="${BUILD_VERSION}" io.hass.type="addon" io.hass.arch="aarch64|amd64"
 ENV NODE_ENV=production \
     PORT=8099 \
