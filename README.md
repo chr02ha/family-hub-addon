@@ -14,9 +14,9 @@ Supported architectures: `aarch64`, `amd64`.
 
 ## Releasing a new version
 
-1. Tag the application repository `v<version>`.
-2. Set `version` in `family_hub/config.yaml` to the same `<version>` and add a `CHANGELOG.md` entry.
-3. Optional: pin the tag's commit in `family_hub/build.yaml` (`FAMILY_HUB_COMMIT`).
+Create a stable `v<version>` tag in the application repository. This repository checks for new stable tags hourly and
+updates the add-on manifest automatically, so Home Assistant can offer the new version after refreshing the add-on
+repository. You can also run the **Sync Family Hub release** workflow manually.
 
 ## Licence
 
