@@ -50,7 +50,7 @@ jobs:
 
           stable = []
           for item in tags:
-              match = re.fullmatch(r"v(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)", item["name"])
+              match = re.fullmatch(r"v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)", item["name"])
               if match:
                   stable.append((tuple(map(int, match.groups())), item["name"][1:]))
 
@@ -60,7 +60,7 @@ jobs:
           latest_key, latest_version = max(stable)
           config_path = Path("family_hub/config.yaml")
           config = config_path.read_text()
-          match = re.search(r"(?m)^version:\\s*[\\\"]?([^\\\"\\s]+)", config)
+          match = re.search(r"(?m)^version:\s*[\"\']?([0-9]+\.[0-9]+\.[0-9]+)", config)
           if not match:
               raise SystemExit("Could not find add-on version in family_hub/config.yaml")
           current = match.group(1)
