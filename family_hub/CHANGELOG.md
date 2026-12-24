@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.7
+
+### Fixes
+
+- Phones held sideways now use the phone layout, so pages scroll in landscape.
+
 ## 0.1.6
 
 ### Fixes
