@@ -1,5 +1,44 @@
 # Changelog
 
+## 0.1.4
+
+### What's Changed
+* Move Family Hub to Node.js 26 LTS and refresh its toolchain by @chr02ha in https://github.com/chr02ha/family-hub/pull/9
+* Fix mobile Advent, camera and NVR navigation by @chr02ha in https://github.com/chr02ha/family-hub/pull/11
+
+
+**Full Changelog**: https://github.com/chr02ha/family-hub/compare/v0.1.3...v0.1.4
+
+## 0.1.3
+
+### What's Changed
+* fix: keep Advent calendar visible on mobile by @chr02ha in https://github.com/chr02ha/family-hub/pull/6
+* feat: navigate mobile sections at scroll boundaries by @chr02ha in https://github.com/chr02ha/family-hub/pull/7
+* Use a section dropdown for Admin on mobile by @chr02ha in https://github.com/chr02ha/family-hub/pull/8
+
+
+**Full Changelog**: https://github.com/chr02ha/family-hub/compare/v0.1.2...v0.1.3
+
+## 0.1.2
+
+### Highlights
+
+- Fixed excess vertical spacing in the mobile Home tab when multiple floor plans and device widgets are present.
+- Mobile floor plans now follow their image proportions, keeping the next widgets close to the plan.
+- Added Playwright regression coverage for two floor plans and a device widget at phone size.
+
+The Home Assistant add-on repository tracks stable Family Hub tags automatically.
+
+## 0.1.1
+
+### Highlights
+
+- Phone page navigation is now icon-only, with accessible page names and no horizontal scrolling for the four standard modules.
+- Added responsive UI coverage for iPhone 16 Pro and a 1920×1200 touchscreen, with and without the Home Assistant menu.
+- Added contributor and operations guides.
+
+For the Home Assistant add-on catalog to offer this version, the add-on repository must also publish version 0.1.1 in its app configuration.
+
 ## 0.1.0
 
 First public release.
