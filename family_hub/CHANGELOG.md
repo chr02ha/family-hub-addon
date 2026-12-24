@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.6
+
+### Fixes
+
+- Android phones: more reliable swipes and no more scroll freezes in the middle of a page.
+- Phones: a short slide animation when changing pages with a swipe.
+- Two-finger zoom and in-app pull-to-refresh keep working.
+
+Thanks to @marius-costea for the contribution.
+
 ## 0.1.5
 
 ### Fixes
