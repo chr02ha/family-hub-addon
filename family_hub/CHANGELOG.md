@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1
+
+### Fixes
+
+- Phones: floor plans should no longer keep large blank gaps after turning from landscape back to portrait.
+
 ## 0.2.0
 
 ### Screen pairing
