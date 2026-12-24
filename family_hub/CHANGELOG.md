@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.0
+
+### Screen pairing
+
+- A device that opens the direct port now sees nothing, not even read-only, until a parent approves it: scan the QR code and enter the parent PIN, or type the code in Home Assistant (Admin → General → Screens).
+- Screens can be removed from the same list; access is cut immediately.
+
+**Action required after updating:** every existing wall screen, and every phone that uses the direct port, has to be paired once. Home Assistant Ingress is not affected.
+
+**Known limitation:** the direct port uses plain HTTP.
+
 ## 0.1.7
 
 ### Fixes
