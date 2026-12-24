@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.1.5
+
+### Fixes
+
+- A live camera stream that sends no picture falls back to still pictures instead of staying black.
+- Camera view: cleaner bottom bar on phones, a loading message, and "live" only when a picture arrives.
+- Phone navigation keeps the buttons visible and shows the current page.
+- Pulling down no longer reloads the app while editing.
+- Dialogs work with the keyboard (focus and Escape).
+- Device buttons on Home are no longer cut at the top.
+- The agenda "then" list is in time order.
+- Quick taps on module switches no longer undo each other.
+
 ## 0.1.4
 
 ### What's Changed
