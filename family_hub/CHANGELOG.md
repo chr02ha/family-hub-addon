@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.3
+
+- The plan full-screen button is back in the plan's corner, so untitled plans no longer take an extra row
+- Repeated device names are shown once, even when the halves differ in case or spacing
+
 ## 0.2.2
 
 - Compact vacuum controls: icon-only buttons and a power dropdown
