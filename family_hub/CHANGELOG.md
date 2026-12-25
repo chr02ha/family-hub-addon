@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.2.2
+
+- Compact vacuum controls: icon-only buttons and a power dropdown
+- Fixed duplicated device names
+- Pairing approval page no longer offers a Close button leading to the phone's own pairing code
+- Screens can be named and renamed
+- Countdown on the pairing code
+- Plan full-screen button no longer covers untitled plans
+- Icon-only Settings on phones
+- Landscape safe areas
+- Long sensor names wrap to two lines
+- Admin lists show load errors with a retry button
+- Clearer focus ring
+
 ## 0.2.1
 
 ### Fixes
