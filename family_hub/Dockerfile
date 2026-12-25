@@ -2,7 +2,7 @@
 # The Supervisor passes BUILD_VERSION (the add-on version) and the args from build.yaml.
 
 # Stage 0: fetch the source at the release tag (git only lives in this stage).
-FROM node:22-bookworm-slim AS src
+FROM node:26-trixie-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS src
 ARG BUILD_VERSION
 ARG FAMILY_HUB_REPO=https://github.com/chr02ha/family-hub.git
 ARG FAMILY_HUB_COMMIT=""
@@ -17,22 +17,24 @@ RUN git clone --depth 1 --branch "v${BUILD_VERSION}" "${FAMILY_HUB_REPO}" /src \
  && rm -rf /src/.git
 
 # Stage 1: build the web UI.
-FROM node:22-bookworm-slim AS web
+FROM node:26-trixie-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS web
 WORKDIR /build
 # SECURITY: npm ci installs exactly the reviewed lockfile.
 COPY --from=src /src/web/package.json /src/web/package-lock.json ./
+RUN npm install --global "$(node -p "require('./package.json').packageManager")"
 RUN npm ci --no-audit --no-fund
 COPY --from=src /src/web/ ./
 RUN npm run build
 
 # Stage 2: backend dependencies (only `sharp`, for the photo frame; no install scripts, no dev dependencies).
-FROM node:22-bookworm-slim AS backend-deps
+FROM node:26-trixie-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS backend-deps
 WORKDIR /deps
 COPY --from=src /src/package.json /src/package-lock.json ./
+RUN npm install --global "$(node -p "require('./package.json').packageManager")"
 RUN npm ci --omit=dev --ignore-scripts --no-audit --no-fund
 
 # Stage 3: runtime (Node built-ins otherwise).
-FROM node:22-bookworm-slim
+FROM node:26-trixie-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e
 ARG BUILD_VERSION
 LABEL io.hass.version="${BUILD_VERSION}" io.hass.type="addon" io.hass.arch="aarch64|amd64"
 ENV NODE_ENV=production \
