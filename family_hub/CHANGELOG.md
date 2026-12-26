@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.3.2
+
+### Security
+
+- Added optional TRUST_PROXY support for reverse-proxied deployments.
+- Trusts forwarded client IP and HTTPS headers only from explicitly configured proxy IPs.
+- Preserves Ingress authentication based on the raw TCP peer.
+- Applies per-client pairing limits and PIN lockouts behind trusted proxies.
+- Sets Secure screen cookies when HTTPS is terminated by a trusted proxy.
+
+### Documentation
+
+- Documented TRUST_PROXY configuration and reverse-proxy deployment.
+- Added security tests for forwarded-header spoofing and proxy trust boundaries.
+
+## 0.3.1
+
+### Improvements
+
+- Added live updates to the Screens Admin page when screens are paired, renamed or revoked.
+- Screen names are now displayed during pairing approval.
+- Improved screen list loading error handling with a Retry action.
+- Avoided redundant bootstrap requests during unpaired startup.
+
+### Fixes
+
+- Improved reliability of screen administration updates.
+- Prevented unnecessary initialization reloads.
+
 ## 0.3.0
 
 Security
