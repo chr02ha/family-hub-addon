@@ -42,7 +42,26 @@ With `ssl` on, port 8100 no longer serves the screens; the Home Assistant panel 
 a different name has to be paired again. If the certificate cannot be read, the HTTPS port stays closed and the log
 says why.
 
-## Security notes
+## AI clients over MCP (optional)
+
+AI assistants that speak MCP can read the agenda and device states and, if you allow it, add list items and
+calendar events, propose layout changes and control approved devices. It is off by default.
+
+1. Turn on HTTPS (above). A direct connection without it is refused.
+2. Set `mcp_enabled: true` and restart the add-on.
+3. In Family Hub, open Administration -> AI clients (MCP), pick the permissions and create a token. It is shown once.
+4. In the client, use `https://<name in the certificate>:8143/mcp` with the header `Authorization: Bearer <token>`.
+
+To allow control, add the device types to `mcp_device_control_allowed_domains`, then approve each device in the
+same Admin section. Approval is not based on friendly names alone: Family Hub applies safety checks based on the
+Home Assistant domain and device class. Generic switches and relays remain unclassified unless an administrator
+has physically verified that a specific binding is a non-critical switch and explicitly marked it safe. Check what
+a device really powers before approving it; never approve a relay, valve, pump or other actuator just because its
+name looks harmless. Changes to the layout wait for your approval there, and hidden items can be shown again.
+
+The client must reach your Home Assistant host. Assistants that run in the cloud cannot reach a home network
+address, and sign-in with OAuth is not supported.
+
 
 - The browser never talks to Home Assistant directly; the add-on holds the only token.
 - Only a fixed list of HA services will ever be callable from the UI (see `server/ha/allowlist.ts`).

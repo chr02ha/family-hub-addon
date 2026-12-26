@@ -40,7 +40,8 @@ LABEL io.hass.version="${BUILD_VERSION}" io.hass.type="addon" io.hass.arch="aarc
 ENV NODE_ENV=production \
     PORT=8099 \
     DATA_DIR=/data \
-    STATIC_DIR=/app/web
+    STATIC_DIR=/app/web \
+    FH_VERSION="${BUILD_VERSION}"
 WORKDIR /app
 COPY --from=src /src/package.json ./
 COPY --from=backend-deps /deps/node_modules ./node_modules

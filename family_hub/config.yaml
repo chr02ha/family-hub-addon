@@ -43,6 +43,15 @@ options:
   pin_max_attempts: 10
   pin_lock_minutes: 15
   pin_lock_max_hours: 24
+  trusted_proxies: []
+  mcp_enabled: false
+  mcp_dashboard_allowed_domains:
+    - light
+    - switch
+    - climate
+    - vacuum
+    - media_player
+  mcp_device_control_allowed_domains: []
 schema:
   log_level: list(debug|info|warn|error)
   allowed_hosts:
@@ -53,3 +62,10 @@ schema:
   pin_max_attempts: int(3,50)
   pin_lock_minutes: int(1,1440)
   pin_lock_max_hours: int(1,168)
+  trusted_proxies:
+    - str
+  mcp_enabled: bool
+  mcp_dashboard_allowed_domains:
+    - str
+  mcp_device_control_allowed_domains:
+    - str
