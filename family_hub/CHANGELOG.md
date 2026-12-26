@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.3.0
+
+Security
+
+* Added escalating PIN lockouts per device and globally, with persistent lock state across restarts.
+* Added configurable PIN lockout thresholds and durations.
+* New PINs require at least 6 digits; existing PINs remain valid.
+* Added optional HTTPS for direct connections, including automatic certificate reload.
+* Hardened screen pairing with polling rate limits and protection against concurrent screen-limit bypasses.
+* Rejects duplicate pairing approvals.
+* Clears stale, invalid and revoked screen cookies.
+
+Improvements
+
+* Improved security notifications in Home Assistant.
+* Improved pairing reliability and HTTPS cookie handling.
+* Stabilized post-it interaction tests.
+* Fixed the Christmas countdown test to target the next Christmas.
+
+Compatibility
+
+* No database migration required.
+* Existing PINs continue to work.
+* HTTPS remains optional.
+* Home Assistant Ingress is unaffected by the direct-port HTTPS setting.
+
 ## 0.2.3
 
 - The plan full-screen button is back in the plan's corner, so untitled plans no longer take an extra row
