@@ -53,8 +53,11 @@ calendar events, propose layout changes and control approved devices. It is off 
 4. In the client, use `https://<name in the certificate>:8143/mcp` with the header `Authorization: Bearer <token>`.
 
 To allow control, add the device types to `mcp_device_control_allowed_domains`, then approve each device in the
-same Admin section. Check what a switch really powers before approving it: the built-in block list only goes by
-names. Changes to the layout wait for your approval there, and hidden items can be shown again.
+same Admin section. Approval is not based on friendly names alone: Family Hub applies safety checks based on the
+Home Assistant domain and device class. Generic switches and relays remain unclassified unless an administrator
+has physically verified that a specific binding is a non-critical switch and explicitly marked it safe. Check what
+a device really powers before approving it; never approve a relay, valve, pump or other actuator just because its
+name looks harmless. Changes to the layout wait for your approval there, and hidden items can be shown again.
 
 The client must reach your Home Assistant host. Assistants that run in the cloud cannot reach a home network
 address, and sign-in with OAuth is not supported.
