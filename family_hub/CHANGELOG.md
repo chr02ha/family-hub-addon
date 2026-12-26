@@ -1,5 +1,75 @@
 # Changelog
 
+## 0.4.0
+
+Family Hub v0.4.0 – Secure MCP Gateway Preview
+
+Highlights
+
+* Introduced a secure, opt-in Model Context Protocol (MCP) gateway using stateless Streamable HTTP on the /mcp endpoint.
+* Added dedicated per-client bearer credentials, securely hashed at rest, with one-time token display, expiration, revocation, and Admin lifecycle management.
+* Added scoped MCP tools for:
+    * Family agenda and upcoming calendar events.
+    * To-do counts.
+    * Safe dashboard structure and approved device state.
+    * Coarse system health information.
+    * Scoped family notes and shopping-list writes.
+* Added dashboard change proposals for existing groups and widgets, including rename, style, resize, relabel, visibility, and ordering changes.
+* Dashboard proposals require explicit Admin approval, expire after 15 minutes, and can only be applied once.
+* Added purpose-built controls for lights, switches, climate devices, vacuums, and media players.
+
+Security and Access Control
+
+* MCP is disabled by default and must be explicitly enabled by an administrator.
+* Enforced Host, Origin, TLS, and trusted-proxy validation.
+* Added request-body limits and rate limiting.
+* Introduced client scopes, domain allowlists, per-device safety classification, and individual Admin approval for device control.
+* Generic switches and relays remain unclassified by default. Only physically verified, non-critical relays can be explicitly marked as verified_safe_switch.
+* Device-control approvals are revoked during migration and must be re-established for each device.
+* Climate control requires an administrator-defined baseline and is bounded to prevent excessive temperature changes.
+* Home Assistant device-class restrictions provide an additional hard-denial layer.
+
+Privacy and Safety Boundaries
+
+The MCP integration does not expose:
+
+* Generic Home Assistant service or API execution.
+* Raw Home Assistant credentials or raw entity IDs in MCP responses.
+* Cameras, locks, alarms, garage doors, or access-control systems.
+* Irrigation valves, pumps, or other potentially hazardous actuators.
+* Presence tracking or precise location information.
+* Energy and power sensor data.
+* Media titles, URLs, or metadata.
+* Calendar descriptions, locations, or attendee information.
+* To-do item reads or unrestricted bulk operations.
+* Arbitrary scripts or automation execution.
+
+Audit and Recovery
+
+* Added bounded, metadata-only audit records.
+* Restore operations clear pending dashboard proposals and device-control approvals and revoke MCP credentials.
+
+Documentation
+
+* Updated ARCHITECTURE.md to reflect the implemented MCP architecture.
+* Reworked docs/mcp-design.md to describe the actual implementation and security boundaries.
+* Retained docs/mcp-operations.md as the operational reference for configuration, scopes, tools, safety controls, and limitations.
+
+Validation
+
+* Backend tests.
+* Web checks and TypeScript/Svelte validation.
+* Playwright end-to-end tests.
+* Responsive UI audit.
+* Node.js 26 Docker image build.
+* Independent security review completed.
+
+Release Notes
+
+This is a preview release. MCP remains opt-in and disabled by default. Tool coverage, APIs, and operational behavior may evolve before the stable v1.0.0 release.
+
+Home Assistant add-on options are maintained separately in the family-hub-addon repository.
+
 ## 0.3.2
 
 ### Security
