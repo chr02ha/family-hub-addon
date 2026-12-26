@@ -8,14 +8,17 @@ see on a fresh install.
 ## First run
 
 1. Start the add-on and open **Family Hub** from the Home Assistant sidebar (admins only).
-2. Tap the lock icon (bottom-left) and create the parent PIN (4-8 digits). This can only be done
+2. Tap the lock icon (bottom-left) and create the parent PIN (6-8 digits). This can only be done
    from inside Home Assistant, never from the kiosk.
 3. In the admin sheet choose the language and your weather entity.
 
 ## Kiosk
 
 Open `http://localhost:8100` in Chromium (kiosk mode) on the Pi. Admin actions on that port ask
-for the PIN; 5 wrong attempts lock the login for 5 minutes (parallel attempts count too).
+for the PIN. After 10 wrong attempts from one device (30 from all devices together) the PIN is locked for 15
+minutes, and each further lock is twice as long, up to 24 hours. Home Assistant shows a notification when that
+happens. Paired screens and unpaired devices are counted separately. Options: `pin_max_attempts`,
+`pin_lock_minutes`, `pin_lock_max_hours`. Setting a new PIN from the Home Assistant panel clears all locks.
 Closing the admin sheet on the kiosk logs out, so the next person at the screen needs the PIN again.
 An admin session also ends after 5 minutes without activity or when the PIN is changed; the screen
 then returns to the PIN pad and says why.
@@ -26,7 +29,36 @@ from web pages opened on your network. If you reach the kiosk port through anoth
 `hub.example.net` on your own DNS), add it to the **allowed_hosts** option (host name only, no port).
 Requests through the Home Assistant sidebar (Ingress) are not affected.
 
-## Security notes
+## HTTPS on the wall-screen port (optional)
+
+Without it the PIN and the screen's cookie travel unencrypted on your network. You need a certificate in Home
+Assistant's `/ssl` folder (for example from the Let's Encrypt add-on).
+
+1. Set the `ssl` option to on (`certfile` and `keyfile` default to `fullchain.pem` and `privkey.pem`).
+2. Add the certificate's host name to `allowed_hosts`.
+3. Restart the add-on and open `https://<that name>:8143` on the screens (kiosk included).
+
+With `ssl` on, port 8100 no longer serves the screens; the Home Assistant panel works as before. A screen opened under
+a different name has to be paired again. If the certificate cannot be read, the HTTPS port stays closed and the log
+says why.
+
+## AI clients over MCP (optional)
+
+AI assistants that speak MCP can read the agenda and device states and, if you allow it, add list items and
+calendar events, propose layout changes and control approved devices. It is off by default.
+
+1. Turn on HTTPS (above). A direct connection without it is refused.
+2. Set `mcp_enabled: true` and restart the add-on.
+3. In Family Hub, open Administration -> AI clients (MCP), pick the permissions and create a token. It is shown once.
+4. In the client, use `https://<name in the certificate>:8143/mcp` with the header `Authorization: Bearer <token>`.
+
+To allow control, add the device types to `mcp_device_control_allowed_domains`, then approve each device in the
+same Admin section. Check what a switch really powers before approving it: the built-in block list only goes by
+names. Changes to the layout wait for your approval there, and hidden items can be shown again.
+
+The client must reach your Home Assistant host. Assistants that run in the cloud cannot reach a home network
+address, and sign-in with OAuth is not supported.
+
 
 - The browser never talks to Home Assistant directly; the add-on holds the only token.
 - Only a fixed list of HA services will ever be callable from the UI (see `server/ha/allowlist.ts`).
