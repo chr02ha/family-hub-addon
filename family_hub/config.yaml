@@ -19,12 +19,16 @@ panel_admin: true
 # Direct port for the wall screen (kiosk Chromium opens http://localhost:8100). Remove the mapping to disable it.
 ports:
   8099/tcp: 8100
+  8443/tcp: 8143
 ports_description:
   8099/tcp: Wall screen (direct access; admin actions need the parent PIN)
+  8443/tcp: Wall screen over HTTPS (only with the ssl option)
 watchdog: http://[HOST]:[PORT:8099]/api/health
 homeassistant_api: true
 map:
   - type: media
+    read_only: true
+  - type: ssl
     read_only: true
 services:
   - mqtt:want
@@ -33,7 +37,19 @@ backup: cold
 options:
   log_level: info
   allowed_hosts: []
+  ssl: false
+  certfile: fullchain.pem
+  keyfile: privkey.pem
+  pin_max_attempts: 10
+  pin_lock_minutes: 15
+  pin_lock_max_hours: 24
 schema:
   log_level: list(debug|info|warn|error)
   allowed_hosts:
     - str
+  ssl: bool
+  certfile: str
+  keyfile: str
+  pin_max_attempts: int(3,50)
+  pin_lock_minutes: int(1,1440)
+  pin_lock_max_hours: int(1,168)

@@ -7,5 +7,25 @@ configuration:
     description: >-
       Extra host names allowed on the wall-screen port (DNS-rebinding guard). IP addresses, localhost, single-word
       names, *.local and *.home.arpa work without this. Host name only, no port.
+  ssl:
+    name: HTTPS on the wall-screen port
+    description: >-
+      Serve the screens over HTTPS (port 8143) with a certificate from /ssl. Port 8100 then stops serving them.
+  certfile:
+    name: Certificate file
+    description: File name inside /ssl.
+  keyfile:
+    name: Private key file
+    description: File name inside /ssl.
+  pin_max_attempts:
+    name: Wrong PINs before a lock
+    description: Counted per device; all devices together get three times as many.
+  pin_lock_minutes:
+    name: First lock (minutes)
+    description: Each further lock is twice as long.
+  pin_lock_max_hours:
+    name: Longest lock (hours)
+    description: The doubling stops here.
 network:
   8099/tcp: Wall screen (direct access; admin actions need the parent PIN)
+  8443/tcp: Wall screen over HTTPS (only with the HTTPS option)
