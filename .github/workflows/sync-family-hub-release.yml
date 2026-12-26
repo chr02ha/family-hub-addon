@@ -5,8 +5,7 @@ on:
     - cron: "17 * * * *"
   workflow_dispatch:
 
-permissions:
-  contents: write
+permissions: {}
 
 concurrency:
   group: sync-family-hub-release
@@ -15,9 +14,12 @@ concurrency:
 jobs:
   sync-version:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Check out add-on repository
-        uses: actions/checkout@v4
+        # zizmor: ignore[artipacked] -- workflow pushes commits directly and uploads no artifacts
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Update add-on version and changelog from the app repository
         env:

@@ -1,0 +1,148 @@
+name: CI & Security
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '37 4 * * 1'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate add-on manifests
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Validate YAML manifests
+        run: |
+          python3 - <<'PY'
+          import re
+          import sys
+          from pathlib import Path
+          import yaml
+
+          files = [
+              Path("repository.yaml"),
+              Path("family_hub/config.yaml"),
+              Path("family_hub/build.yaml"),
+          ]
+          parsed = {}
+          for path in files:
+              data = yaml.safe_load(path.read_text(encoding="utf-8"))
+              if not isinstance(data, dict):
+                  sys.exit(f"{path}: expected YAML mapping")
+              parsed[str(path)] = data
+
+          cfg = parsed["family_hub/config.yaml"]
+          for key in ("name", "version", "slug", "arch"):
+              if not cfg.get(key):
+                  sys.exit(f"family_hub/config.yaml: missing required key '{key}'")
+          if not re.fullmatch(r"\d+\.\d+\.\d+", str(cfg["version"])):
+              sys.exit(f"family_hub/config.yaml: unexpected version format: {cfg['version']}")
+          print(f"Validated manifests OK (add-on version {cfg['version']})")
+          PY
+
+  dockerfile-lint:
+    name: Lint Dockerfile (hadolint)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Run hadolint
+        uses: hadolint/hadolint-action@06be81baf89a55ffd0e24b8f04a4185738dd3387 # v3.5.0
+        with:
+          dockerfile: family_hub/Dockerfile
+          failure-threshold: warning
+
+  secrets:
+    name: Secret scan (gitleaks)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Run gitleaks
+        env:
+          GITLEAKS_VERSION: 8.30.1
+          GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d)"
+          curl -fsSL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" \
+            -o "${tmp}/gitleaks.tar.gz"
+          echo "${GITLEAKS_SHA256}  ${tmp}/gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf "${tmp}/gitleaks.tar.gz" -C "${tmp}" gitleaks
+          "${tmp}/gitleaks" git --redact --verbose .
+
+  workflow-audit:
+    name: Workflow audit (zizmor)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Audit GitHub Actions and Dependabot configs
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+        with:
+          online-audits: false
+          advanced-security: false
+          annotations: true
+          min-severity: medium
+
+  docker-scan:
+    name: Build & scan add-on image (Trivy)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build add-on Docker image
+        run: |
+          set -euo pipefail
+          version="$(sed -nE 's/^version:[[:space:]]*["'\'']?([0-9]+\.[0-9]+\.[0-9]+)["'\'']?/\1/p' family_hub/config.yaml | head -n 1)"
+          test -n "${version}"
+          docker build \
+            --build-arg "BUILD_VERSION=${version}" \
+            --tag family-hub-addon:security-scan \
+            family_hub
+
+      - name: Scan Docker image for HIGH/CRITICAL vulnerabilities
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: family-hub-addon:security-scan
+          format: table
+          exit-code: '1'
+          ignore-unfixed: true
+          vuln-type: os,library
+          severity: CRITICAL,HIGH
