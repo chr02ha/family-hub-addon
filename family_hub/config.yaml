@@ -33,7 +33,23 @@ backup: cold
 options:
   log_level: info
   allowed_hosts: []
+  trusted_proxies: []
+  mcp_enabled: false
+  mcp_dashboard_allowed_domains:
+    - light
+    - switch
+    - climate
+    - vacuum
+    - media_player
+  mcp_device_control_allowed_domains: []
 schema:
   log_level: list(debug|info|warn|error)
   allowed_hosts:
+    - str
+  trusted_proxies:
+    - str
+  mcp_enabled: bool
+  mcp_dashboard_allowed_domains:
+    - str
+  mcp_device_control_allowed_domains:
     - str
