@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.5.0
+
+### Photo frame
+
+* The "Next photo" and "Back to dashboard" buttons are readable again.
+* On a phone held upright, pinned notes fit on the screen.
+* Five built-in pictures are shown while the photos folder is empty.
+* New choice in Admin of what the frame shows: outdoor temperature, next event, shopping count, pinned notes, Advent, charts and up to 6 values from the dashboard.
+
+### Fixes
+
+* A garden valve shows "closed" only when Home Assistant says so; "closing" and "unavailable" are shown as such.
+* A vacuum alert clears even when its widget is hidden.
+* Undoing and repeating a chore no longer repeats rewards, events and notifications.
+* A backup with a long points history can be restored.
+* Camera stream limits and file handling are more robust.
+
+### MCP (off by default)
+
+* Updating a calendar event keeps its notes and location.
+* The approval screen shows who asks, which widget and what changes.
+* Stricter limits: more camera and safety devices are never controllable, an empty read list hides everything, and each client has a limit on parallel and slow requests.
+
 ## 0.4.0
 
 Family Hub v0.4.0 – Secure MCP Gateway Preview
