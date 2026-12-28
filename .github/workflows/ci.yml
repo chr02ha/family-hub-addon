@@ -11,7 +11,7 @@ on:
 permissions: {}
 
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
+  group: ci-\${{ github.workflow }}-\${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -26,34 +26,19 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Validate YAML manifests
-        run: |
-          python3 - <<'PY'
-          import re
-          import sys
-          from pathlib import Path
-          import yaml
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
 
-          files = [
-              Path("repository.yaml"),
-              Path("family_hub/config.yaml"),
-              Path("family_hub/build.yaml"),
-          ]
-          parsed = {}
-          for path in files:
-              data = yaml.safe_load(path.read_text(encoding="utf-8"))
-              if not isinstance(data, dict):
-                  sys.exit(f"{path}: expected YAML mapping")
-              parsed[str(path)] = data
+      - name: Install manifest validator dependency
+        run: python -m pip install --disable-pip-version-check PyYAML==6.0.2
 
-          cfg = parsed["family_hub/config.yaml"]
-          for key in ("name", "version", "slug", "arch"):
-              if not cfg.get(key):
-                  sys.exit(f"family_hub/config.yaml: missing required key '{key}'")
-          if not re.fullmatch(r"\d+\.\d+\.\d+", str(cfg["version"])):
-              sys.exit(f"family_hub/config.yaml: unexpected version format: {cfg['version']}")
-          print(f"Validated manifests OK (add-on version {cfg['version']})")
-          PY
+      - name: Validate YAML manifests and cross-file contracts
+        run: python scripts/validate_addon.py
+
+      - name: Test release synchronization logic
+        run: python -m unittest discover -s scripts -p 'test_*.py' -v
 
   dockerfile-lint:
     name: Lint Dockerfile (hadolint)
@@ -91,11 +76,11 @@ jobs:
         run: |
           set -euo pipefail
           tmp="$(mktemp -d)"
-          curl -fsSL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" \
-            -o "${tmp}/gitleaks.tar.gz"
-          echo "${GITLEAKS_SHA256}  ${tmp}/gitleaks.tar.gz" | sha256sum -c -
-          tar -xzf "${tmp}/gitleaks.tar.gz" -C "${tmp}" gitleaks
-          "${tmp}/gitleaks" git --redact --verbose .
+          curl -fsSL "https://github.com/gitleaks/gitleaks/releases/download/v\${GITLEAKS_VERSION}/gitleaks_\${GITLEAKS_VERSION}_linux_x64.tar.gz" \\
+            -o "\${tmp}/gitleaks.tar.gz"
+          echo "\${GITLEAKS_SHA256}  \${tmp}/gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf "\${tmp}/gitleaks.tar.gz" -C "\${tmp}" gitleaks
+          "\${tmp}/gitleaks" git --redact --verbose .
 
   workflow-audit:
     name: Workflow audit (zizmor)
@@ -130,11 +115,11 @@ jobs:
       - name: Build add-on Docker image
         run: |
           set -euo pipefail
-          version="$(sed -nE 's/^version:[[:space:]]*["'\'']?([0-9]+\.[0-9]+\.[0-9]+)["'\'']?/\1/p' family_hub/config.yaml | head -n 1)"
-          test -n "${version}"
-          docker build \
-            --build-arg "BUILD_VERSION=${version}" \
-            --tag family-hub-addon:security-scan \
+          version="$(sed -nE 's/^version:[[:space:]]*["'\\'']?([0-9]+\\.[0-9]+\\.[0-9]+)["'\\'']?/\\1/p' family_hub/config.yaml | head -n 1)"
+          test -n "\${version}"
+          docker build \\
+            --build-arg "BUILD_VERSION=\${version}" \\
+            --tag family-hub-addon:security-scan \\
             family_hub
 
       - name: Scan Docker image for HIGH/CRITICAL vulnerabilities
