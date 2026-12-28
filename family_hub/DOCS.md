@@ -417,3 +417,44 @@ actions need the parent PIN.
 operate the devices you put on the wall; only add safe ones (locks, alarms and garage doors are refused
 anyway).
 
+
+
+## Add-on deployment, updates and recovery
+
+### Network exposure
+
+| Access path | Host port | Notes |
+| --- | ---: | --- |
+| Home Assistant Ingress | Managed by Supervisor | Sidebar access; available to Home Assistant administrators |
+| Direct HTTP | 8100 | Wall-screen access on a trusted LAN; this listener is not an Internet-facing login service |
+| Direct HTTPS | 8143 | Optional direct wall-screen access when `ssl` is enabled and the certificate is readable |
+
+Do not forward ports 8100 or 8143 from your router to the public Internet. For remote access, use a properly secured Home Assistant deployment or a separately secured VPN/reverse-proxy design. A parent PIN does not replace network isolation.
+
+When HTTPS is enabled, the add-on reads the configured certificate and key from Home Assistant's read-only `/ssl` mount. Keep the private key there; do not copy it into application settings, issue reports or logs. Home Assistant Ingress is not switched to this direct HTTPS listener.
+
+### Add-on options
+
+- `log_level`: `debug`, `info`, `warn` or `error`. Use `info` for normal operation.
+- `allowed_hosts`: additional hostnames accepted by Host validation. Enter hostnames only, without scheme or port; do not use broad wildcard entries.
+- `ssl`, `certfile`, `keyfile`: enable and configure the optional direct HTTPS listener. The defaults are `fullchain.pem` and `privkey.pem`.
+- `pin_max_attempts`, `pin_lock_minutes`, `pin_lock_max_hours`: configure the existing escalating PIN lockout policy. Keep lockout enabled.
+- `trusted_proxies`: explicit proxy IP addresses trusted for forwarded headers. Leave empty unless you operate a known reverse proxy; never trust arbitrary client-supplied forwarded headers.
+- `mcp_enabled`: MCP is opt-in and disabled by default. Enable it only when you intend to configure client credentials and review each client's scopes.
+- `mcp_dashboard_allowed_domains` and `mcp_device_control_allowed_domains`: separate MCP dashboard-read and device-control domain policies. Keep device-control permissions narrow; domain eligibility does not itself approve a particular device.
+- MQTT is an optional Supervisor service request (`mqtt:want`). It is not a requirement to expose an MQTT broker publicly.
+
+The add-on receives the Home Assistant API token through the Supervisor because `homeassistant_api` is enabled. Server-side application allowlists limit intended operations, but they do not reduce the authority of that token if the add-on process is compromised. Media and SSL mounts are read-only.
+
+### Updates and rollback
+
+1. Before a significant update, create a Home Assistant backup and include the Family Hub add-on.
+2. Confirm that the backup completed before applying the update.
+3. After the update, start Family Hub and verify the dashboard and expected household data.
+4. If recovery is required, restore the pre-update Home Assistant backup and include Family Hub in the restore selection. Do not manually edit the installed add-on version or replace files inside `/data` to attempt a downgrade.
+
+The add-on declares cold backup behavior. Supervisor stops the add-on during its backup so the SQLite database is not copied while the application is writing to it. Persistent Family Hub state is stored in `/data`; keep the add-on selected when making a backup intended to restore Family Hub.
+
+### Build provenance and supported architectures
+
+The add-on supports `aarch64` and `amd64`. Each version is built from the matching stable `v<version>` tag in the Family Hub application repository. The optional `FAMILY_HUB_COMMIT` build argument pins the expected source commit; if set, the build fails when the tag does not resolve to that exact commit.
