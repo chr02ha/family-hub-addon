@@ -131,3 +131,20 @@ jobs:
           ignore-unfixed: true
           vuln-type: os,library
           severity: CRITICAL,HIGH
+
+      - name: Generate CycloneDX SBOM
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: family-hub-addon:security-scan
+          format: cyclonedx
+          output: family-hub-addon.sbom.cdx.json
+          exit-code: '0'
+          vuln-type: os,library
+
+      - name: Upload image SBOM
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: family-hub-addon-sbom-${{ github.sha }}
+          path: family-hub-addon.sbom.cdx.json
+          if-no-files-found: error
+          retention-days: 30
