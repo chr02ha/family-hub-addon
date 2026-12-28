@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.6.1
+
+Security
+
+* Strengthened valve-opening authorization with Admin/PIN protection.
+* Kept valve closing available as a low-friction safety action.
+* Added persistent valve auto-close deadlines using SQLite.
+* Improved safe-close recovery after application restarts.
+* Hardened valve handling against stale Home Assistant states and delayed operations.
+
+Reliability
+
+* Improved valve expiry and restart recovery behavior.
+* Added regression coverage for authorization, auto-close deadlines, restart recovery, and race conditions.
+* Improved handling of failed valve operations to preserve pending safety actions.
+
+Quality and CI
+
+* Passed backend, web, and end-to-end checks.
+* Passed security scans, including Gitleaks, Zizmor, Trivy, and CodeQL.
+* Improved automated regression coverage.
+
 ## 0.6.0
 
 Family Hub – Changelog
