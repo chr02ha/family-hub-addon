@@ -6,6 +6,7 @@ import json
 import os
 import re
 import sys
+import urllib.error
 import urllib.request
 from pathlib import Path
 from typing import Any
@@ -13,7 +14,7 @@ from typing import Any
 
 API = "https://api.github.com/repos/chr02ha/family-hub"
 ROOT = Path(__file__).resolve().parents[1]
-VERSION_RE = re.compile(r"v(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\Z")
+VERSION_RE = re.compile(r"v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\Z")
 
 
 def parse_stable_version(tag: str) -> tuple[int, int, int] | None:
@@ -41,8 +42,11 @@ def latest_stable_version(tags: list[dict[str, Any]], current: str) -> str:
 def update_config_version(config: str, version: str) -> str:
     if parse_stable_version(f"v{version}") is None:
         raise ValueError(f"Refusing invalid stable version: {version!r}")
+    pattern = r"(?m)^(version:\s*)[\"']?[^\r\n]+$"
+    if len(re.findall(r"(?m)^version:", config)) != 1:
+        raise ValueError("Expected exactly one top-level version field in family_hub/config.yaml")
     updated, count = re.subn(
-        r"(?m)^(version:\\s*)[\\\"']?[^\\r\\n]+$",
+        pattern,
         lambda match: f'{match.group(1)}"{version}"',
         config,
         count=1,
@@ -64,8 +68,8 @@ def build_changelog(releases: list[dict[str, Any]], limit_version: str) -> str |
         version = parse_stable_version(tag) if isinstance(tag, str) else None
         if version is None or version > limit:
             continue
-        body = (release.get("body") or "").replace("\\r\\n", "\\n").strip()
-        body = re.sub(r"(?m)^(#{1,5}) ", r"#\\1 ", body)
+        body = (release.get("body") or "").replace("\r\n", "\n").strip()
+        body = re.sub(r"(?m)^(#{1,5}) ", r"#\1 ", body)
         entries[version] = body or "No release notes."
     if not entries:
         return None
@@ -73,7 +77,7 @@ def build_changelog(releases: list[dict[str, Any]], limit_version: str) -> str |
     lines = ["# Changelog"]
     for version in sorted(entries, reverse=True):
         lines.extend(["", f"## {'.'.join(map(str, version))}", "", entries[version]])
-    return "\\n".join(lines) + "\\n"
+    return "\n".join(lines) + "\n"
 
 
 def fetch_pages(endpoint: str, token: str) -> list[dict[str, Any]]:
@@ -107,7 +111,7 @@ def main() -> None:
     config_path = ROOT / "family_hub/config.yaml"
     changelog_path = ROOT / "family_hub/CHANGELOG.md"
     config = config_path.read_text(encoding="utf-8")
-    match = re.search(r"(?m)^version:\\s*[\\\"']?([0-9]+\\.[0-9]+\\.[0-9]+)", config)
+    match = re.search(r"(?m)^version:\s*[\"']?([0-9]+\.[0-9]+\.[0-9]+)", config)
     if not match:
         raise SystemExit("Could not find add-on version in family_hub/config.yaml")
     current = match.group(1)
