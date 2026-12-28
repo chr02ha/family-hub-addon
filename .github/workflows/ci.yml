@@ -37,7 +37,7 @@ jobs:
       - name: Validate YAML manifests and cross-file contracts
         run: python scripts/validate_addon.py
 
-      - name: Test release synchronization logic
+      - name: Run validator and release-sync unit tests
         run: python -m unittest discover -s scripts -p 'test_*.py' -v
 
   dockerfile-lint:
