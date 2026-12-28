@@ -11,7 +11,7 @@ on:
 permissions: {}
 
 concurrency:
-  group: ci-\${{ github.workflow }}-\${{ github.ref }}
+  group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -76,11 +76,11 @@ jobs:
         run: |
           set -euo pipefail
           tmp="$(mktemp -d)"
-          curl -fsSL "https://github.com/gitleaks/gitleaks/releases/download/v\${GITLEAKS_VERSION}/gitleaks_\${GITLEAKS_VERSION}_linux_x64.tar.gz" \\
-            -o "\${tmp}/gitleaks.tar.gz"
-          echo "\${GITLEAKS_SHA256}  \${tmp}/gitleaks.tar.gz" | sha256sum -c -
-          tar -xzf "\${tmp}/gitleaks.tar.gz" -C "\${tmp}" gitleaks
-          "\${tmp}/gitleaks" git --redact --verbose .
+          curl -fsSL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" \
+            -o "${tmp}/gitleaks.tar.gz"
+          echo "${GITLEAKS_SHA256}  ${tmp}/gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf "${tmp}/gitleaks.tar.gz" -C "${tmp}" gitleaks
+          "${tmp}/gitleaks" git --redact --verbose .
 
   workflow-audit:
     name: Workflow audit (zizmor)
@@ -115,11 +115,11 @@ jobs:
       - name: Build add-on Docker image
         run: |
           set -euo pipefail
-          version="$(sed -nE 's/^version:[[:space:]]*["'\\'']?([0-9]+\\.[0-9]+\\.[0-9]+)["'\\'']?/\\1/p' family_hub/config.yaml | head -n 1)"
-          test -n "\${version}"
-          docker build \\
-            --build-arg "BUILD_VERSION=\${version}" \\
-            --tag family-hub-addon:security-scan \\
+          version="$(sed -nE 's/^version:[[:space:]]*["'\'']?([0-9]+\.[0-9]+\.[0-9]+)["'\'']?/\1/p' family_hub/config.yaml | head -n 1)"
+          test -n "${version}"
+          docker build \
+            --build-arg "BUILD_VERSION=${version}" \
+            --tag family-hub-addon:security-scan \
             family_hub
 
       - name: Scan Docker image for HIGH/CRITICAL vulnerabilities
