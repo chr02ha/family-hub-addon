@@ -1,7 +1,10 @@
+import io
 import unittest
+from unittest.mock import patch
 
 from sync_family_hub_release import (
     build_changelog,
+    fetch_pages,
     latest_stable_version,
     parse_stable_version,
     update_config_version,
@@ -52,6 +55,33 @@ class StableVersionTests(unittest.TestCase):
 
     def test_empty_release_list_does_not_request_a_changelog_overwrite(self):
         self.assertIsNone(build_changelog([], "1.0.0"))
+
+
+    def test_api_pagination_uses_next_link_and_authenticates_each_page(self):
+        class FakeResponse(io.BytesIO):
+            def __init__(self, payload, link=""):
+                super().__init__(payload)
+                self.headers = {"Link": link}
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_):
+                self.close()
+
+        first = FakeResponse(
+            b'[{"name":"v1.0.0"}]',
+            '<https://api.github.com/repos/chr02ha/family-hub/tags?page=2>; rel="next"',
+        )
+        second = FakeResponse(b'[{"name":"v0.9.0"}]')
+        with patch("sync_family_hub_release.urllib.request.urlopen", side_effect=[first, second]) as mocked:
+            result = fetch_pages("tags", "test-token")
+
+        self.assertEqual(result, [{"name": "v1.0.0"}, {"name": "v0.9.0"}])
+        self.assertEqual(mocked.call_count, 2)
+        for call in mocked.call_args_list:
+            request = call.args[0]
+            self.assertEqual(request.get_header("Authorization"), "Bearer test-token")
 
 
 if __name__ == "__main__":
