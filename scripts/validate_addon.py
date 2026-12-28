@@ -12,8 +12,8 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 KNOWN_ARCHES = {"aarch64", "amd64", "armhf", "armv7", "i386"}
-SEMVER = re.compile(r"(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\Z")
-SLUG = re.compile(r"[a-z0-9_]+\\Z")
+SEMVER = re.compile(r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\Z")
+SLUG = re.compile(r"[a-z0-9_]+\Z")
 
 
 def fail(message: str) -> None:
@@ -49,10 +49,10 @@ def validate_schema_value(name: str, spec: object, value: object) -> None:
         valid = isinstance(value, str)
     elif spec == "int":
         valid = isinstance(value, int) and not isinstance(value, bool)
-    elif match := re.fullmatch(r"int\\((-?[0-9]+),\\s*(-?[0-9]+)\\)", spec):
+    elif match := re.fullmatch(r"int\((-?[0-9]+),\s*(-?[0-9]+)\)", spec):
         low, high = map(int, match.groups())
         valid = isinstance(value, int) and not isinstance(value, bool) and low <= value <= high
-    elif match := re.fullmatch(r"list\\(([^)]+)\\)", spec):
+    elif match := re.fullmatch(r"list\(([^)]+)\)", spec):
         choices = match.group(1).split("|")
         valid = isinstance(value, str) and value in choices
     else:
