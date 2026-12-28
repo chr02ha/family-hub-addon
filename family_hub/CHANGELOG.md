@@ -1,5 +1,54 @@
 # Changelog
 
+## 0.6.0
+
+Family Hub – Changelog
+
+What’s Changed
+
+1. Home Assistant Admin Restrictions
+
+* Restricted sensitive settings to Home Assistant Admins only:
+    * Backup and restore
+    * Associated displays and screens
+    * AI / MCP configuration
+    * Home Assistant integrations
+    * NVR configuration and floor plan imports
+    * Modules management
+    * Time zone settings
+    * Alert rules
+    * Member management (add / remove)
+* Restrictions are enforced server-side, not just hidden in the UI.
+* Screen-level PIN authentication cannot bypass these permissions.
+
+2. Clear Admin Differentiation
+
+* Added shield icons and color-coded indicators to the System tab and admin-only sections.
+* Updated the header to clearly identify the current access level:
+    * Full Admin
+    * Screen Settings
+
+3. Improved Interface & Layout
+
+* Reduced navigation to 4 main tabs.
+* Only one section can be expanded at a time.
+* Moved contextual explanations behind an ⓘ button.
+* Introduced more compact lists.
+* Added a two-column layout for wider screens.
+
+Before Merging
+
+Docker deployments (without Home Assistant Add-on)
+
+* Set SCREEN_ADMIN=true if full administrative settings should be accessible directly from the screen.
+* This option is disabled by default.
+
+UI Validation
+
+* Automated tests cover functionality and permission enforcement.
+* The updated interface has not yet been visually reviewed.
+* A final visual check on both tablet and mobile devices is recommended after release.
+
 ## 0.5.1
 
 ### New
