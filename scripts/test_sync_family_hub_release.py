@@ -47,7 +47,7 @@ class StableVersionTests(unittest.TestCase):
         actual = build_changelog(releases, "1.0.0")
         self.assertEqual(
             actual,
-            "# Changelog\n\n## 1.0.0\n\n# Changes\nDone\n\n## 0.1.0\n\nFirst public release.\n",
+            "# Changelog\n\n## 1.0.0\n\n### Changes\nDone\n\n## 0.1.0\n\nFirst public release.\n",
         )
 
     def test_empty_release_list_does_not_request_a_changelog_overwrite(self):
