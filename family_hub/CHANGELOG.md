@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.5.1
+
+### New
+
+* Notes can have several lines (up to 8). The wall keyboard has a new-line key for them.
+* The accent colour can be any colour, not only the presets. Text on it stays readable.
+* Advent calendar: a child's doors use their colour from Family unless you choose another one. If you had picked "accent colour" for a child before, pick it again.
+* Full-screen camera: go to the next or previous camera with the arrows, a swipe or the arrow keys.
+
+### Fixes
+
+* Swiping works in the camera grid and in the full-screen floor plan.
+
+### Security
+
+* The container image no longer includes npm.
+* Automated security checks run on every change.
+
 ## 0.5.0
 
 ### Photo frame
