@@ -28,7 +28,7 @@ jobs:
 
       - name: Update add-on version and changelog from stable app releases
         env:
-          GITHUB_TOKEN: \${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: python3 scripts/sync_family_hub_release.py
 
       - name: Commit changes
