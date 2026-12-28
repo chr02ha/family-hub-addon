@@ -42,12 +42,12 @@ class StableVersionTests(unittest.TestCase):
             {"tag_name": "v1.1.0", "draft": False, "prerelease": False, "body": "Future"},
             {"tag_name": "v0.9.0-rc.1", "draft": False, "prerelease": True, "body": "RC"},
             {"tag_name": "v0.8.0", "draft": True, "prerelease": False, "body": "Draft"},
-            {"tag_name": "v0.1.0", "draft": False, "prerelease": False, "body": ""},
+            {"tag_name": "v0.2.0", "draft": False, "prerelease": False, "body": ""},
         ]
         actual = build_changelog(releases, "1.0.0")
         self.assertEqual(
             actual,
-            "# Changelog\n\n## 1.0.0\n\n### Changes\nDone\n\n## 0.1.0\n\nFirst public release.\n",
+            "# Changelog\n\n## 1.0.0\n\n### Changes\nDone\n\n## 0.2.0\n\nNo release notes.\n\n## 0.1.0\n\nFirst public release.\n",
         )
 
     def test_empty_release_list_does_not_request_a_changelog_overwrite(self):
