@@ -16,7 +16,8 @@ RUN git clone --depth 1 --branch "v${BUILD_VERSION}" "${FAMILY_HUB_REPO}" /src \
  && if [ -n "${FAMILY_HUB_COMMIT}" ]; then \
       test "$(git -C /src rev-parse HEAD)" = "${FAMILY_HUB_COMMIT}" || { echo "commit mismatch" >&2; exit 1; }; \
     fi \
- && rm -rf /src/.git
+ && rm -rf /src/.git \
+ && mkdir -p /src/translations  # releases before the translations/ folder have none
 
 # Stage 1: build the web UI.
 FROM node:26-trixie-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS web
@@ -28,6 +29,8 @@ COPY --from=src /src/web/package.json /src/web/package-lock.json ./
 RUN npm install --global "$(node -p "require('./package.json').packageManager")"
 RUN npm ci --no-audit --no-fund
 COPY --from=src /src/web/ ./
+# The web build reads the languages from ../../../translations.
+COPY --from=src /src/translations /translations
 RUN npm run build
 
 # Stage 2: backend dependencies (only `sharp`, for the photo frame; no install scripts, no dev dependencies).

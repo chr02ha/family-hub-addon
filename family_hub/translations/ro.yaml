@@ -1,0 +1,47 @@
+configuration:
+  log_level:
+    name: Nivel de jurnalizare
+    description: Cât de mult scrie aplicația în jurnal.
+  allowed_hosts:
+    name: Nume de gazdă permise
+    description: >-
+      Nume suplimentare permise pe portul ecranului de perete (protecție DNS rebinding). Adresele IP, localhost, numele
+      dintr-un singur cuvânt, *.local și *.home.arpa merg fără această opțiune. Doar numele, fără port.
+  ssl:
+    name: HTTPS pe portul ecranului de perete
+    description: >-
+      Servește ecranele prin HTTPS (portul 8143) cu un certificat din /ssl. Portul 8100 nu le mai servește.
+  certfile:
+    name: Fișier certificat
+    description: Numele fișierului din /ssl.
+  keyfile:
+    name: Fișier cheie privată
+    description: Numele fișierului din /ssl.
+  pin_max_attempts:
+    name: PIN-uri greșite până la blocare
+    description: Numărate pe dispozitiv; toate dispozitivele la un loc primesc de trei ori mai multe.
+  pin_lock_minutes:
+    name: Prima blocare (minute)
+    description: Fiecare blocare următoare e de două ori mai lungă.
+  pin_lock_max_hours:
+    name: Cea mai lungă blocare (ore)
+    description: Dublarea se oprește aici.
+  trusted_proxies:
+    name: Proxy-uri inverse de încredere
+    description: >-
+      Adresele IP ale proxy-urilor ale căror antete sunt crezute. Lasă gol dacă nu folosești un proxy invers.
+  mcp_enabled:
+    name: Clienți AI (MCP)
+    description: >-
+      Permite asistenților AI să se conecteze cu un token propriu, creat în setările Family Hub. Necesită HTTPS. Implicit
+      oprit.
+  mcp_dashboard_allowed_domains:
+    name: Tipuri de dispozitive pe care clienții AI le pot citi
+    description: light, switch, climate, vacuum, media_player.
+  mcp_device_control_allowed_domains:
+    name: Tipuri de dispozitive pe care clienții AI le pot controla
+    description: >-
+      Gol înseamnă fără control. Fiecare dispozitiv trebuie aprobat și în setările Family Hub.
+network:
+  8099/tcp: Ecran de perete (acces direct; acțiunile de administrare cer PIN-ul de părinte)
+  8443/tcp: Ecran de perete prin HTTPS (doar cu opțiunea HTTPS)
