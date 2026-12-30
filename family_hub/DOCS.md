@@ -2,15 +2,14 @@
 
 A family dashboard for a wall touchscreen (designed for 14" 1920x1200 in Chromium kiosk mode) and for phones through the
 Home Assistant sidebar: family chores and rewards, agenda, notes, device widgets, floor plans, cameras, a photo frame.
-The interface is in Romanian (default) and English; the labels quoted below are the Romanian ones where that is what you
-see on a fresh install.
+The interface is in English (default) and Romanian. Some labels quoted below are the Romanian ones.
 
 ## First run
 
-1. Start the add-on and open **Family Hub** from the Home Assistant sidebar (admins only).
-2. Tap the lock icon (bottom-left) and create the parent PIN (6-8 digits). This can only be done
-   from inside Home Assistant, never from the kiosk.
-3. In the admin sheet choose the language and your weather entity.
+1. Start the app and open **Family Hub** from the Home Assistant sidebar (admins only).
+2. Open the settings (lock icon, bottom-left; the gear on a phone). The first time, you are asked to create the parent
+   PIN (6-8 digits). This can only be done from inside Home Assistant, never from the kiosk.
+3. Optionally choose the language and your weather entity. No module has to be set up; unused ones can be turned off.
 
 ## Kiosk
 
@@ -32,11 +31,11 @@ Requests through the Home Assistant sidebar (Ingress) are not affected.
 ## HTTPS on the wall-screen port (optional)
 
 Without it the PIN and the screen's cookie travel unencrypted on your network. You need a certificate in Home
-Assistant's `/ssl` folder (for example from the Let's Encrypt add-on).
+Assistant's `/ssl` folder (for example from the Let's Encrypt app).
 
 1. Set the `ssl` option to on (`certfile` and `keyfile` default to `fullchain.pem` and `privkey.pem`).
 2. Add the certificate's host name to `allowed_hosts`.
-3. Restart the add-on and open `https://<that name>:8143` on the screens (kiosk included).
+3. Restart the app and open `https://<that name>:8143` on the screens (kiosk included).
 
 With `ssl` on, port 8100 no longer serves the screens; the Home Assistant panel works as before. A screen opened under
 a different name has to be paired again. If the certificate cannot be read, the HTTPS port stays closed and the log
@@ -48,7 +47,7 @@ AI assistants that speak MCP can read the agenda and device states and, if you a
 calendar events, propose layout changes and control approved devices. It is off by default.
 
 1. Turn on HTTPS (above). A direct connection without it is refused.
-2. Set `mcp_enabled: true` and restart the add-on.
+2. Set `mcp_enabled: true` and restart the app.
 3. In Family Hub, open Administration -> AI clients (MCP), pick the permissions and create a token. It is shown once.
 4. In the client, use `https://<name in the certificate>:8143/mcp` with the header `Authorization: Bearer <token>`.
 
@@ -63,9 +62,9 @@ The client must reach your Home Assistant host. Assistants that run in the cloud
 address, and sign-in with OAuth is not supported.
 
 
-- The browser never talks to Home Assistant directly; the add-on holds the only token.
+- The browser never talks to Home Assistant directly; the app holds the only token.
 - Only a fixed list of HA services will ever be callable from the UI (see `server/ha/allowlist.ts`).
-- Back up `/data`: the add-on is included in Home Assistant backups (stopped while backing up).
+- Back up `/data`: the app is included in Home Assistant backups (stopped while backing up).
 
 ## Devices
 
@@ -235,7 +234,7 @@ edit mode (dropdown next to "Notițe").
   items, notes, sensors and device tiles.
 - Without editing, anyone can tick shopping items and look at event details.
 - **Privacy:** only the event title and times are read from or written to Home Assistant; descriptions,
-  locations and attendees are ignored. Notes and countdowns stay in the add-on database (and backups);
+  locations and attendees are ignored. Notes and countdowns stay in the app database (and backups);
   bought items are removed after 7 days. Do not write addresses or phone numbers in notes.
 
 
@@ -324,7 +323,7 @@ add a sensor with the widget's **+**, then its pencil -> "Chart" and the period 
 charts directly). Only sensors with a unit can be charted; diagnostic and hidden ones (Zigbee link quality and the like)
 are never offered. Admin -> Alerts holds the alerts. Alerts are rules you write:
 pick an entity, a condition (state is, above, below, attribute is), how long it must last, a message and
-the importance. The add-on checks them itself (no Home Assistant automation needed). Alerts appear above
+the importance. The app checks them itself (no Home Assistant automation needed). Alerts appear above
 the dashboard; "OK" hides one. "Hide when it passes" removes it automatically when the condition ends.
 
 - **Privacy:** only the sensor's name, value, unit and hourly values reach the screen; alert messages are
@@ -340,7 +339,7 @@ anywhere to return. Admin -> General -> On screen sets the delay, how often the 
 which the screen is dimmed. Developers can draw a set of test photos (abstract landscapes, no people) with
 `cd app && npm run dev:photos` (into `app/.dev/photos`, the dev stack's photo folder).
 
-- **Privacy:** the add-on only reads that folder. Photos are resized on the Pi into a temporary cache
+- **Privacy:** the app only reads that folder. Photos are resized on the Pi into a temporary cache
   (not into backups), location/EXIF data is removed, and file names are never shown or logged.
 
 ## On-screen keyboard, phones and palettes
@@ -409,7 +408,7 @@ ExecStart=/usr/bin/cage -s -- /usr/bin/chromium --kiosk --incognito --no-first-r
 WantedBy=graphical.target
 ```
 
-`sudo systemctl enable --now family-hub-kiosk`. Port 8100 is the add-on's kiosk port (Add-on ->
+`sudo systemctl enable --now family-hub-kiosk`. Port 8100 is the app's kiosk port (App ->
 Configuration -> Network). `--incognito` keeps nothing on disk; there is no login on this port, and admin
 actions need the parent PIN.
 
@@ -419,7 +418,7 @@ anyway).
 
 
 
-## Add-on deployment, updates and recovery
+## App deployment, updates and recovery
 
 ### Network exposure
 
@@ -431,9 +430,9 @@ anyway).
 
 Do not forward ports 8100 or 8143 from your router to the public Internet. For remote access, use a properly secured Home Assistant deployment or a separately secured VPN/reverse-proxy design. A parent PIN does not replace network isolation.
 
-When HTTPS is enabled, the add-on reads the configured certificate and key from Home Assistant's read-only `/ssl` mount. Keep the private key there; do not copy it into application settings, issue reports or logs. Home Assistant Ingress is not switched to this direct HTTPS listener.
+When HTTPS is enabled, the app reads the configured certificate and key from Home Assistant's read-only `/ssl` mount. Keep the private key there; do not copy it into application settings, issue reports or logs. Home Assistant Ingress is not switched to this direct HTTPS listener.
 
-### Add-on options
+### App options
 
 - `log_level`: `debug`, `info`, `warn` or `error`. Use `info` for normal operation.
 - `allowed_hosts`: additional hostnames accepted by Host validation. Enter hostnames only, without scheme or port; do not use broad wildcard entries.
@@ -444,17 +443,17 @@ When HTTPS is enabled, the add-on reads the configured certificate and key from 
 - `mcp_dashboard_allowed_domains` and `mcp_device_control_allowed_domains`: separate MCP dashboard-read and device-control domain policies. Keep device-control permissions narrow; domain eligibility does not itself approve a particular device.
 - MQTT is an optional Supervisor service request (`mqtt:want`). It is not a requirement to expose an MQTT broker publicly.
 
-The add-on receives the Home Assistant API token through the Supervisor because `homeassistant_api` is enabled. Server-side application allowlists limit intended operations, but they do not reduce the authority of that token if the add-on process is compromised. Media and SSL mounts are read-only.
+The app receives the Home Assistant API token through the Supervisor because `homeassistant_api` is enabled. Server-side application allowlists limit intended operations, but they do not reduce the authority of that token if the app process is compromised. Media and SSL mounts are read-only.
 
 ### Updates and rollback
 
-1. Before a significant update, create a Home Assistant backup and include the Family Hub add-on.
+1. Before a significant update, create a Home Assistant backup and include the Family Hub app.
 2. Confirm that the backup completed before applying the update.
 3. After the update, start Family Hub and verify the dashboard and expected household data.
-4. If recovery is required, restore the pre-update Home Assistant backup and include Family Hub in the restore selection. Do not manually edit the installed add-on version or replace files inside `/data` to attempt a downgrade.
+4. If recovery is required, restore the pre-update Home Assistant backup and include Family Hub in the restore selection. Do not manually edit the installed app version or replace files inside `/data` to attempt a downgrade.
 
-The add-on declares cold backup behavior. Supervisor stops the add-on during its backup so the SQLite database is not copied while the application is writing to it. Persistent Family Hub state is stored in `/data`; keep the add-on selected when making a backup intended to restore Family Hub.
+The app declares cold backup behavior. Supervisor stops the app during its backup so the SQLite database is not copied while the application is writing to it. Persistent Family Hub state is stored in `/data`; keep the app selected when making a backup intended to restore Family Hub.
 
 ### Build provenance and supported architectures
 
-The add-on supports `aarch64` and `amd64`. Each version is built from the matching stable `v<version>` tag in the Family Hub application repository. The optional `FAMILY_HUB_COMMIT` build argument pins the expected source commit; if set, the build fails when the tag does not resolve to that exact commit.
+The app supports `aarch64` and `amd64`. Each version is built from the matching stable `v<version>` tag in the Family Hub application repository. The optional `FAMILY_HUB_COMMIT` build argument pins the expected source commit; if set, the build fails when the tag does not resolve to that exact commit.
