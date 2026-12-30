@@ -2,23 +2,57 @@
 
 ## 0.7.0
 
-Family Hub application update
+A major UI and usability update focused on mobile devices, accessibility, safer interactions, floor-plan controls and a more consistent experience across the dashboard.
 
-* Added floor-specific icons and improved floor-plan presentation.
-* Improved photo-frame controls and navigation, including swipe support.
-* Added a screen reload action in Settings.
-* Improved PIN entry feedback and mobile gesture handling.
-* Refined touch targets, accessibility labels, and English/Romanian translations.
-* Improved settings terminology and visual consistency.
+New features
+
+* Floor-specific icons: distinguish ground floor and first floor with dedicated icons.
+* Room-based floor controls: switch from a graphical floor plan to large, touch-friendly tiles grouped by room.
+* Room and floor lighting controls: turn off lights individually by room or across an entire floor.
+* Screen reload: reload the dashboard directly from Settings, without accessing the device remotely.
+* Dynamic PIN entry: PIN indicators now appear as digits are entered.
+* Alert history: closed alerts are accessible through a compact history view.
+* Photo navigation: swipe horizontally to move between photos.
+
+Mobile experience and accessibility
+
+* Improved layouts for small screens and portrait tablets.
+* Minimum 44px touch targets for important controls.
+* More readable unavailable-device indicators.
+* Vertical scrolling no longer unexpectedly changes dashboard pages.
+* Floor-plan gestures are separated from page navigation.
+* Pull-to-refresh remains available on the first mobile page.
+* Improved touch areas and room navigation.
 
 Security and reliability
 
-* Retained server-side Home Assistant Admin protections for sensitive settings.
-* Improved handling and feedback for settings operations and PIN changes.
-* Preserved valve safety protections, including authorized opening and automatic safe-close recovery.
+* First-time parent PIN prompt when opening Settings from Home Assistant, with an option to postpone.
+* Two-tap confirmation for destructive actions.
+* Visible save errors and the ability to cancel PIN changes.
+* Safer handling of PIN sessions when reloading screens or opening valves.
+* New Home Assistant installations can inherit their configured time zone automatically.
+* Improved handling of empty dashboard sections and unavailable entities.
+
+Interface and translations
+
+* English is now the default language for new installations.
+* Romanian remains available.
+* Translation files are now organized under translations/, making additional languages easier to add.
+* Consistent Settings terminology and icons.
+* Improved state labels, device controls and empty states.
+* More consistent visual feedback for active devices.
+
+Home Assistant Add-on
+
+* Updated app branding, icon and logo.
+* Improved Romanian option names and configuration wording.
+* Updated presentation to match current Home Assistant terminology.
+
+Notes
+
+This release includes significant UI changes and new floor-plan interactions. Automated CI, Security and end-to-end validation must complete successfully before the release is published.
 
 ## 0.6.1
-
 
 Security
 
