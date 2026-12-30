@@ -1,6 +1,24 @@
 # Changelog
 
+## 0.7.0
+
+Family Hub application update
+
+* Added floor-specific icons and improved floor-plan presentation.
+* Improved photo-frame controls and navigation, including swipe support.
+* Added a screen reload action in Settings.
+* Improved PIN entry feedback and mobile gesture handling.
+* Refined touch targets, accessibility labels, and English/Romanian translations.
+* Improved settings terminology and visual consistency.
+
+Security and reliability
+
+* Retained server-side Home Assistant Admin protections for sensitive settings.
+* Improved handling and feedback for settings operations and PIN changes.
+* Preserved valve safety protections, including authorized opening and automatic safe-close recovery.
+
 ## 0.6.1
+
 
 Security
 
