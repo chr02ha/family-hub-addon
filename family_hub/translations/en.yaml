@@ -33,14 +33,14 @@ configuration:
   mcp_enabled:
     name: AI clients (MCP)
     description: >-
-      Lets AI assistants connect with their own token, created in Family Hub Admin. Needs HTTPS. Off by default.
+      Lets AI assistants connect with their own token, created in Family Hub settings. Needs HTTPS. Off by default.
   mcp_dashboard_allowed_domains:
     name: Device types AI clients can read
     description: light, switch, climate, vacuum, media_player.
   mcp_device_control_allowed_domains:
     name: Device types AI clients can control
     description: >-
-      Empty means no control. Each device must also be approved in Family Hub Admin.
+      Empty means no control. Each device must also be approved in Family Hub settings.
 network:
   8099/tcp: Wall screen (direct access; admin actions need the parent PIN)
   8443/tcp: Wall screen over HTTPS (only with the HTTPS option)
