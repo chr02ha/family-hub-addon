@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.8.0
+
+Layout fixes for wide screens, and a calmer floor-plan room view.
+
+Layout on the wall
+
+* Scene buttons are no longer cut off.
+* The page tabs no longer cover the page on small screens such as 1024×600.
+* On Home, two or more floor plans now stack in one column next to the device widgets, so the other columns are wider.
+* Device names, the thermostat, family columns and alert messages are easier to read on small screens.
+* The tab bar is no longer clipped on low screens, and tabs keep their size in edit mode.
+
+Floor plans
+
+* Swiping up or down to switch between a plan and its devices now works only when the plan is on the whole screen. The button still works everywhere.
+* New setting "Devices by room on floor plans" turns the feature on or off.
+* On phones, the devices are shown in two columns.
+
+Notes
+
+The default arrangement of Home and of the left column has changed. Blocks you arranged yourself keep their places.
+
 ## 0.7.0
 
 A major UI and usability update focused on mobile devices, accessibility, safer interactions, floor-plan controls and a more consistent experience across the dashboard.
